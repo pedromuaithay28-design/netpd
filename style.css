@@ -1,0 +1,303 @@
+﻿/* Estilo inspirado na Netflix */
+:root {
+  --bg: #141414;
+  --bg-secondary: #1f1f1f;
+  --text: #f3f3f3;
+  --text-muted: #b3b3b3;
+  --accent: #e50914;
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+}
+
+body {
+  background: radial-gradient(circle at 10% 20%, #2d2d2d 0%, var(--bg) 40%);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 3rem 1rem 3rem;
+}
+
+header {
+  width: 100%;
+  max-width: 1060px;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: clamp(1.9rem, 2.8vw, 3.2rem);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.profile-selection {
+  width: 100%;
+  max-width: 1060px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.2));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.35);
+  padding: 1.25rem;
+  overflow: visible;
+}
+
+.container {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.profile-list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+  list-style: none;
+}
+
+.profile-list li {
+  list-style: none;
+  position: relative;
+  overflow: visible;
+}
+
+.profile-list::-webkit-scrollbar {
+  height: 8px;
+}
+
+.profile-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.profile-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+
+.container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+
+.profile {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.2s ease;
+  outline: none;
+  width: 160px;
+}
+
+.profile:focus-visible,
+
+.profile figure {
+  margin: 0;
+  text-align: center;
+}
+
+.profile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  box-sizing: border-box;
+}
+
+.profile:hover img,
+.profile:focus-visible img,
+.profile:active img,
+.profile:focus-within img {
+  border: 1px solid var(--accent);
+}
+
+.profile:hover,
+.profile:focus-visible,
+.profile:active,
+.profile:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Em dispositivos sem hover (toque), mapear estilo ativo */
+@media (hover: none) {
+  .profile:active,
+  .profile:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.45);
+  }
+}
+
+body.light-mode {
+  --bg: #ffffff;
+  --bg-secondary: #ffffff;
+  --text: #333333;
+  --text-muted: #666666;
+  --accent: #e50914;
+  --border: rgba(0, 0, 0, 0.12);
+}
+
+body.light-mode {
+  background: #ffffff;
+}
+
+body.light-mode .profile-selection {
+  background: #ffffff;
+  border: 1px solid var(--border);
+}
+
+body.light-mode .profile {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border);
+}
+
+body.light-mode .profile figcaption {
+  background: #ffffff;
+  color: var(--text);
+}
+
+#theme-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#theme-toggle:hover {
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--accent);
+}
+
+@media (max-width: 767px) {
+  .profile {
+    max-width: 140px;
+  }
+  .container {
+    gap: 0.75rem;
+    overflow-x: visible;
+  }
+  .profile-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    overflow-x: visible;
+  }
+  .profile-list li {
+    width: calc(50% - 0.5rem);
+    max-width: 150px;
+  }
+  body {
+    padding: 2rem 0.5rem 1rem;
+  }
+  header {
+    width: 100%;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 2rem;
+    margin: 0 auto;
+    max-width: 100%;
+  }
+  .profile figcaption {
+    font-size: 0.87rem;
+  }
+  .profile-selection {
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .profile {
+    width: 150px;
+  }
+  .profile-list {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .profile-list li {
+    width: auto;
+    max-width: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .profile {
+    width: 180px;
+  }
+  .profile-list {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .profile-list li {
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Ajustes extras para evitar distanciamento excessivo em telas grandes */
+@media (min-width: 1200px) {
+  body {
+    padding: 2.2rem 0.8rem;
+  }
+  .profile-selection {
+    max-width: 960px;
+    margin-inline: auto;
+    padding: 1rem;
+  }
+  .container {
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .profile {
+    width: 160px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .profile-selection {
+    max-width: 1200px;
+  }
+  .container {
+    gap: 1rem;
+    justify-content: space-evenly;
+  }
+  .profile {
+    width: 170px;
+  }
+}
